@@ -15,4 +15,10 @@ MyIFRParameter(Parameter):
         if self.water_year_type == X:
             IFR = ... # add logic here
         return IFR
-````
+```
+
+If you don't have access to the class, and just the function content, then you could write, say:
+```
+if timestep.step == 0:
+    self.water_year_type = 3
+```
