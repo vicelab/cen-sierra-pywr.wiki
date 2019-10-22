@@ -25,7 +25,7 @@ if timestep.step == 0:
 
 ### Reading in a csv with self.read_csv
 As an extension to the above, there are several ways to read in a csv file for use in a function.
-1. **BAD**: `mydata = pd.read_csv("mydata.csv")` - DON'T DO THIS. At least not every time step.
+1. `mydata = pd.read_csv("mydata.csv")` - DO NOT do this every time step. Once during the run is fine, as follows.
 2. An alternative to the above could be:
 ```python
 if timestep.step == 0:
