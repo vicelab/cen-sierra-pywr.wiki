@@ -23,7 +23,7 @@ if timestep.step == 0:
     self.water_year_type = 3
 ```
 
-### Reading in a csv with self.read_csv
+### Alternatives for reading in a csv
 As an extension to the above, there are several ways to read in a csv file for use in a function.
 1. `mydata = pd.read_csv("mydata.csv")` - DO NOT do this every time step. Once during the run is fine, as follows.
 2. An alternative to the above could be:
@@ -44,3 +44,25 @@ def setup(self):
     mydata = pd.read_csv("mydata.csv")  # or mydata = self.read_csv("mydata.csv")
 ```
 Now, `mydata` is available in the main value/_value function as `self.mydata`.
+5. Use Pywr's built-in `dataframe` parameter type:
+```json
+    "node/STN_25 Headflow/Runoff": {
+      "type": "dataframe",
+      "url": "../data/Stanislaus River/Scenarios/Livneh/runoff/tot_runoff_sb25.csv",
+      "column": "flw",
+      "index_col": "Date",
+      "parse_dates": true
+    },
+```
+With this approach, this data can now be accessed via a Python function as:
+```python
+Q = self.model.parameters['node/STN_25 Headflow/Runoff'].value(timestep, scenario_index)
+```
+or
+```python
+Q_series = self.model.parameters['node/STN_25 Headflow/Runoff'].dataframe
+```
+With the latter approach, the entire timeseries is available as a Pandas Series indexed by date for, say, looking forward or backward. Thus, the following is equivalent to the first `Q = ...value(timestep, scenario_index)` approach:
+```python
+self.model.parameters['node/STN_25 Headflow/Runoff'].dataframe[timestep.datetime]
+```
