@@ -22,3 +22,25 @@ If you don't have access to the class, and just the function content, then you c
 if timestep.step == 0:
     self.water_year_type = 3
 ```
+
+### Reading in a csv with self.read_csv
+As an extension to the above, there are several ways to read in a csv file for use in a function.
+1. **BAD**: `mydata = pd.read_csv("mydata.csv")` - DON'T DO THIS. At least not every time step.
+2. An alternative to the above could be:
+```python
+if timestep.step == 0:
+    self.mydata = pd.read_csv("mydata.csv")
+Q = self.mydata[timestep.datetime] # or however you need to lookup data
+```
+3. Use `self.read_csv`.
+```python
+mydata = pd.read_csv("mydata.csv")
+```
+You can safely do this every time step. It won't be super speedy, but it is reasonably fast and automates caching data (i.e., #2 above).
+4. Use a custom `def setup()` function within the parameter class:
+```python
+def setup(self):
+    super(MyParameter).setup()
+    mydata = pd.read_csv("mydata.csv")  # or mydata = self.read_csv("mydata.csv")
+```
+Now, `mydata` is available in the main value/_value function as `self.mydata`.
