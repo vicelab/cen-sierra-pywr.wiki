@@ -19,7 +19,7 @@ MyIFRParameter(Parameter):
 
 If you don't have access to the class, and just the function content, then you could write, say:
 ```
-if timestep.step == 0:
+if timestep.index == 0:
     self.water_year_type = 3
 ```
 
