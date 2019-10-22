@@ -9,7 +9,7 @@ The main way to Q/C in the OA map editor is to go to edit mode (3rd button from 
 ### Via Python
 This applies to the Pywr json file. The best tool is the schematic generator script in `system_schematic.ipynb` Jupyter Notebook script in the main folder. You might need to play around with it, but in general it should work as is. You can then check the schematic visually.
 
-Some Pywr topology principles:
+**Some Pywr topology principles**:
 * Nodes with 2 or more outflows should be reservoirs, even if with zero storage. (Note that all reservoirs need to have `initial_volume` defined.)
 * All inflows should be Input or an Input subclass (e.g., Catchment)
 * All outflows should be Output or an Output subclass
