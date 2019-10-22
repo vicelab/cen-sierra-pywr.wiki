@@ -37,6 +37,7 @@ Q = self.mydata[timestep.datetime] # or however you need to lookup data
 mydata = pd.read_csv("mydata.csv")
 ```
 You can safely do this every time step. It won't be super speedy, but it is reasonably fast and automates caching data (i.e., #2 above).
+
 4. Use a custom `def setup()` function within the parameter class:
 ```python
 def setup(self):
@@ -44,6 +45,7 @@ def setup(self):
     mydata = pd.read_csv("mydata.csv")  # or mydata = self.read_csv("mydata.csv")
 ```
 Now, `mydata` is available in the main value/_value function as `self.mydata`.
+
 5. Use Pywr's built-in `dataframe` parameter type:
 ```json
     "node/STN_25 Headflow/Runoff": {
