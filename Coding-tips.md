@@ -68,3 +68,15 @@ With the latter approach, the entire timeseries is available as a Pandas Series 
 ```python
 self.model.parameters['node/STN_25 Headflow/Runoff'].dataframe[timestep.datetime]
 ```
+
+### Speedier IFR lookups
+
+Currently, IFRs are coded somewhat inefficiently, which hinders our ability to do many scenarios in a reasonable amount of time. There are likely several ways this can be improved.
+
+In general, we should avoid the slow bits of Pandas. For example, `.loc` and `.iloc` are painfully slow (when multiplied by tens of thousands...). On the other hand, `.at` and `.iat` are reasonably fast. Likewise, searching for data in a dataframe via a query is very slow (much slower than `.loc` etc.).
+
+Overall, probably the best way to look up an IFR value is by using `.at` or `.iat`. Here's an example:
+```python
+ifr_val = schedule.at[start_date, WYT_str]
+```
+In the above, `schedule` is read in from a Pywr table. I.e., `schedule = self.model.tables["IFR below Big Dam schedule"]`. `start_date` is a pre-known start date. Often, this is the first of the month. An `if-then` statement can be used to make sure the correct start date is selected. The IFR schedule itself should have a single index column corresponding to the start date. `WYT_str` is the WYT represented as a string (it needn't be, but it does need to correspond to the actual dataframe columns).
